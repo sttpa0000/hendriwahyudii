@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Toko Kurban & Aqiqah Amanah - Solusi Hewan Kurban Terbaik</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-green: #198754; /* Bootstrap success green */
+            --dark-green: #0F5132;
+            --light-bg: #f5fdf9;
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            background-color: var(--primary-green);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light) !important;
+            font-family: 'Playfair Display', serif;
+        }
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: #d1e7dd !important; /* Lighter shade on hover */
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('assets/background.jpg') no-repeat center center;
+            background-size: cover;
+            height: 500px; /* Increased height for more impact */
+            color: white;
+            text-shadow: 1px 1px 6px rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem; /* Larger font size */
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        .hero p.lead {
+            font-size: 1.4rem;
+            max-width: 800px;
+        }
+        .hero .btn-hero {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px; /* Pill button */
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+            margin-top: 20px;
+        }
+        .btn-hero:hover {
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+
+        .product-card {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden; /* Ensures image corners are rounded */
+            border: none;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .product-card img {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            height: 250px; /* Fixed height for consistency */
+            object-fit: cover; /* Ensures image fills the space without distortion */
+        }
+        .product-card .card-body {
+            padding: 25px;
+        }
+        .product-card .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+        }
+        .product-card .card-text {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+        .product-card .card-text strong {
+            color: var(--dark-green);
+            font-size: 1.1em;
+        }
+        .btn-detail {
+            background-color: var(--primary-green);
+            border-color: var(--primary-green);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-detail:hover {
+            background-color: var(--dark-green);
+            border-color: var(--dark-green);
+            transform: translateY(-1px);
+            color: white;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-us {
+            background-color: #e0f2f7; /* Light blue background for contrast */
+            padding: 60px 0;
+        }
+        .why-choose-us .icon-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .why-choose-us .icon-box i {
+            font-size: 3.5rem;
+            color: var(--primary-green);
+            margin-bottom: 20px;
+        }
+        .why-choose-us .icon-box h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+        .why-choose-us .icon-box p {
+            font-size: 0.95rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background-color: var(--primary-green);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        .cta-section .btn-cta {
+            background-color: white;
+            color: var(--primary-green);
+            border: 2px solid white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+        .btn-cta:hover {
+            background-color: transparent;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            background-color: var(--dark-green); /* Darker green for footer */
+            color: white;
+            padding: 40px 0;
+        }
+        .footer h5 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .footer p {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .footer .social-icons a {
+            color: white;
+            margin: 0 12px;
+            font-size: 1.8rem;
+            transition: color 0.3s ease;
+        }
+        .footer .social-icons a:hover {
+            color: #d1e7dd;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="#">Amanah Kurban & Aqiqah</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#hero">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#produk">Produk Kami</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#keunggulan">Mengapa Kami ?</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#kontak">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <h1 class="animate__animated animate__fadeInDown">Kurban & Aqiqah Penuh Berkah</h1>
+        <p class="lead animate__animated animate__fadeInUp">Hewan Terbaik, Harga Jujur, Pelayanan Amanah & Profesional</p>
+        <a href="https://wa.me/085703677908?text=Assalamu%27alaikum,%20saya%20tertarik%20dengan%20layanan%20kurban/aqiqah%20Anda." target="_blank" class="btn btn-hero animate__animated animate__zoomIn">
+            <i class="fab fa-whatsapp me-2"></i> Pesan Sekarang
+        </a>
+    </section>
+
+    <section class="container my-5" id="produk">
+        <h2 class="text-center section-title">Pilihan Hewan Terbaik Kami</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="card product-card">
+                    <img src="assets/1.jpeg" class="card-img-top" alt="Sapi Kurban">
+                    <div class="card-body">
+                        <h5 class="card-title">Sapi Kurban</h5>
+                        <p class="card-text">Pilihan sapi sehat dan berkualitas untuk ibadah kurban Anda. Cocok untuk patungan 7 orang.<br> </p>
+                        <p class="card-text">Bila anda minat atau mautanya dulu <strong>Coba hubungi kami </strong></p>
+                        <a href="https://wa.me/085703677908?text=Assalamu%27alaikum,%20saya%20tertarik%20dengan%20paket%20sapi%20kurban." target="_blank" class="btn btn-detail">Detail & Pesan <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card product-card">
+                    <img src="assets/2.jpg" class="card-img-top" alt="Kambing Kurban">
+                    <div class="card-body">
+                        <h5 class="card-title">Kambing Kurban</h5>
+                        <p class="card-text">Kambing pilihan, gemuk, dan memenuhi syarat syar'i untuk kurban maupun aqiqah.<br> </p>
+                        <p class="card-text">Bila anda minat atau mautanya dulu <strong> Coba hubungi kami</strong></p>
+                        <a href="https://wa.me/085703677908?text=Assalamu%27alaikum,%20saya%20tertarik%20dengan%20paket%20kambing%20kurban/aqiqah." target="_blank" class="btn btn-detail">Detail & Pesan <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="card product-card">
+                    <img src="assets/3.jpg" class="card-img-top" alt="Domba Kurban">
+                    <div class="card-body">
+                        <h5 class="card-title">Domba Kurban</h5>
+                        <p class="card-text">Domba sehat dan berkualitas tinggi untuk ibadah kurban atau aqiqah Anda.<br> </p>
+                        <p class="card-text">Bila anda minat atau mautanya dulu <strong>Coba hubunggi kami</strong></p>
+                        <a href="https://wa.me/085703677908?text=Assalamu%27alaikum,%20saya%20tertarik%20dengan%20paket%20domba%20kurban/aqiqah." target="_blank" class="btn btn-detail">Detail & Pesan <i class="fas fa-arrow-right ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section class="why-choose-us" id="keunggulan">
+        <div class="container">
+            <h2 class="text-center section-title">Mengapa Memilih Toko Amanah ?</h2>
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="fas fa-handshake"></i>
+                        <h4>Terpercaya & Amanah</h4>
+                        <p>Kami berkomitmen penuh menjaga kepercayaan Anda. Setiap transaksi dan pelayanan kami dasari dengan prinsip amanah.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="fas fa-certificate"></i>
+                        <h4>Hewan Terbaik & Sehat</h4>
+                        <p>Semua hewan kami jamin sehat, cukup umur, dan memenuhi syarat syar'i untuk kurban dan aqiqah.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="fas fa-truck"></i>
+                        <h4>Pengiriman Cepat & Aman</h4>
+                        <p>Kami menyediakan layanan pengiriman hewan langsung ke lokasi Anda, cepat dan terpercaya. (Area cijapati dan sekitarnya).</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h4>Harga Transparan & Kompetitif</h4>
+                        <p>Dapatkan hewan kurban/aqiqah berkualitas dengan harga yang jujur dan bersaing di pasaran.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="fas fa-mosque"></i>
+                        <h4>Sesuai Syariat Islam</h4>
+                        <p>Proses pemilihan dan penyembelihan hewan kami pastikan sesuai dengan tuntunan syariat Islam.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="icon-box">
+                        <i class="fas fa-star"></i>
+                        <h4>Pelayanan Profesional</h4>
+                        <p>Tim kami siap membantu Anda dari pemilihan hingga pengiriman dengan pelayanan yang ramah dan profesional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    ---
+
+    <section class="cta-section" id="kontak">
+        <div class="container">
+            <h2 class="animate__animated animate__fadeIn">Siap Berkurban & Ber-Aqiqah Penuh Berkah ?</h2>
+            <p class="animate__animated animate__fadeInUp">Jangan tunda lagi, hubungi kami sekarang untuk mendapatkan hewan kurban atau aqiqah terbaik!</p>
+            <a href="https://wa.me/6281234567890?text=Assalamu%27alaikum,%20saya%20ingin%20bertanya%20tentang%20paket%20kurban/aqiqah." target="_blank" class="btn btn-cta animate__animated animate__pulse animate__infinite">
+                <i class="fab fa-whatsapp me-2"></i> Hubungi Kami Via WhatsApp
+            </a>
+        </div>
+    </section>
+
+    ---
+
+    <footer class="footer text-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-md-start mb-3 mb-md-0">
+                    <h5 class="mb-0">Amanah Kurban & Aqiqah</h5>
+                    <p class="mb-0">Solusi ibadah Anda dengan penuh keberkahan.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <div class="social-icons">
+                        <a href="https://wa.me/6281234567890" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="https://instagram.com/amanah.kurban" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://tiktok.com/@amanah.kurban" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <p class="mb-0">&copy; 2025 Amanah Kurban & Aqiqah. All Rights Reserved.</p>
+                    <p class="mb-0">Berlokasi di Kampung Cijapati, Jalan Raya Cijapati
+Desa Srirahayu, Kecamatan Cikancung
+Kabupaten Bandung, Jawa Barat
+Indonesia.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Penghitung Pengunjung & Jumlah Terjual -->
+    <div style="background: linear-gradient(90deg, #198754 60%, #0F5132 100%); color:#fde68a; text-align:center; padding:22px 0 18px 0; font-size:1.15em; letter-spacing:0.5px; box-shadow: 0 -2px 12px rgba(25,135,84,0.12);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:32px; align-items:center; max-width:900px; margin:auto;">
+            <div style="display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-users" style="font-size:1.5em; color:#fff;"></i>
+                <span style="font-weight:600; color:#fff;">Pengunjung Hari Ini :</span>
+                <span id="visitor-count" style="font-size:1.3em; font-weight:700; color:#fbbf24;">0</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-cow" style="font-size:1.5em; color:#fff;"></i>
+                <span style="font-weight:600; color:#fff;">Sapi Terjual :</span>
+                <span id="sapi-terjual" style="font-size:1.3em; font-weight:700; color:#fbbf24;">0</span> ekor
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-hippo" style="font-size:1.5em; color:#fff; transform:scaleX(-1) rotate(-10deg);"></i>
+                <span style="font-weight:600; color:#fff;">Kambing Terjual :</span>
+                <span id="kambing-terjual" style="font-size:1.3em; font-weight:700; color:#fbbf24;">0</span> ekor
+            </div>
+            <div style="display:flex; align-items:center; gap:10px;">
+                <i class="fas fa-dog" style="font-size:1.5em; color:#fff; transform:scaleX(-1) rotate(10deg);"></i>
+                <span style="font-weight:600; color:#fff;">Domba Terjual :</span>
+                <span id="domba-terjual" style="font-size:1.3em; font-weight:700; color:#fbbf24;">0</span> ekor
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Penghitung pengunjung sederhana berbasis localStorage (per browser)
+        document.addEventListener("DOMContentLoaded", function() {
+            const today = new Date().toISOString().slice(0,10);
+            let traffic = JSON.parse(localStorage.getItem('traffic') || '{}');
+            if (!traffic[today]) {
+                traffic[today] = 1;
+            } else {
+                traffic[today]++;
+            }
+            localStorage.setItem('traffic', JSON.stringify(traffic));
+            document.getElementById('visitor-count').textContent = traffic[today];
+
+            // Data jumlah terjual (bisa diganti sesuai kebutuhan)
+            const sapiTerjual = 0;
+            const kambingTerjual = 0;
+            const dombaTerjual = 0;
+            document.getElementById('sapi-terjual').textContent = sapiTerjual;
+            document.getElementById('kambing-terjual').textContent = kambingTerjual;
+            document.getElementById('domba-terjual').textContent = dombaTerjual;
+        });
+    </script>
+</body>
+</html>
